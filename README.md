@@ -108,13 +108,13 @@ Portal password-based WebSSH is not supported; use `az webapp exec` for administ
 
 ## Configuration
 
-| Setting | Purpose |
-| --- | --- |
-| `SSH_PUBLIC_KEY` | Required public key(s), newline separated. Never a private key. |
-| `ALLOWED_DESTINATIONS` | Space-separated `hostname:port` pairs; no wildcards. |
-| `DATABASE_HOST` / `DATABASE_PORT` | Legacy fallback if allowlist is absent; port defaults to 3306. |
-| `WEBSITES_PORT=8080` | App Service HTTP health port; returns `ok`. |
-| `WEBSITES_ENABLE_APP_SERVICE_STORAGE=true` | Persists host key in `/home/ssh-host-keys`. |
+| Setting                                    | Purpose                                                         |
+|--------------------------------------------|-----------------------------------------------------------------|
+| `SSH_PUBLIC_KEY`                           | Required public key(s), newline separated. Never a private key. |
+| `ALLOWED_DESTINATIONS`                     | Space-separated `hostname:port` pairs; no wildcards.            |
+| `DATABASE_HOST` / `DATABASE_PORT`          | Legacy fallback if allowlist is absent; port defaults to 3306.  |
+| `WEBSITES_PORT=8080`                       | App Service HTTP health port; returns `ok`.                     |
+| `WEBSITES_ENABLE_APP_SERVICE_STORAGE=true` | Persists host key in `/home/ssh-host-keys`.                     |
 
 The public HTTP endpoint exposes only readiness. SSH listens internally on 2222 and is
 reached via Azure's authenticated SCM tunnel, not through the public HTTP port.
@@ -136,8 +136,6 @@ HTTP health, permitted and forbidden forwarding, denied shells, stable host keys
 and rejection of invalid configuration. It does not require Azure or database credentials.
 For a local deployment persist `/home` in a named Docker volume and bind port 2222 to loopback;
 a container needs network/DNS access to its permitted destinations.
-
-See [migration from the original Jield deployment](docs/migrate-jield.md).
 
 References: [GHCR authentication and visibility](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry),
 [App Service custom containers](https://learn.microsoft.com/en-us/azure/app-service/configure-custom-container).

@@ -5,3 +5,4 @@ examples/*.env
 *.pem
 *.key
 .DS_Store
+.idea
