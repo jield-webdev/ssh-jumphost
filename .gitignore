@@ -1,0 +1,7 @@
+.env
+.env.*
+!.env.example
+examples/*.env
+*.pem
+*.key
+.DS_Store
